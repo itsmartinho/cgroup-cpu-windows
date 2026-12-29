@@ -1,0 +1,11 @@
+{
+  "groups": [
+    { "label": "web", "path": "system.slice/caddy.service" },
+    { "label": "db", "path": "system.slice/postgresql.service" },
+    { "label": "workers", "path": "system.slice/worker-*.service", "glob": true },
+    { "label": "system", "path": "system.slice" }
+  ],
+  "parents": {
+    "system": ["web", "db", "workers"]
+  }
+}
